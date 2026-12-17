@@ -2,9 +2,9 @@ name: Pre-commit Cache Warm-up
 
 # Keeps a main-branch cache of the pre-commit hook environments for pull requests to restore: the
 # pre-commit-all job in ci.yaml and the self-lint actions read it under the same key
-# (pre-commit|<OS>|<resolved Python>|<hash of .pre-commit-config.yaml>), so the reusable workflow's
-# python_version and pre_commit_version defaults (3.x, 4.6.2) must stay equal to theirs. The weekly
-# schedule is eviction insurance.
+# (pre-commit|<OS>|<resolved Python>|<hash of .pre-commit-config.yaml>), so the
+# python_version below and the reusable workflow's pre_commit_version default (4.6.2) must stay
+# equal to theirs. The weekly schedule is eviction insurance.
 on:
   push:
     branches:
@@ -33,3 +33,6 @@ jobs:
       contents: read
       actions: write
     uses: leinardi/gh-reusable-workflows/.github/workflows/pre-commit-warmup.yaml@2635363c6cdbba761accc2a3d4a756787d1f911d # v1.8.0
+    with:
+      # The release ci.yaml sets up: it is part of the cache key.
+      python_version: "3.15.3"

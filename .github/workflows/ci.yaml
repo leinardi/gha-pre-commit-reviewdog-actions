@@ -39,11 +39,12 @@ jobs:
         with:
           persist-credentials: false
 
+      # An exact release, the one pre-commit-warmup.yaml names: the version is part of the cache key.
       - name: Set up Python
         id: python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.x"
+          python-version: "3.15.3"
 
       - name: Install pre-commit
         run: pip install --no-cache-dir pre-commit==4.6.2
@@ -94,6 +95,7 @@ jobs:
         with:
           from-ref: ${{ github.event.pull_request.base.sha }}
           to-ref: ${{ github.event.pull_request.head.sha }}
+          python-version: "3.15.3"
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
   pre-commit-hooks:
@@ -117,6 +119,7 @@ jobs:
         with:
           from-ref: ${{ github.event.pull_request.base.sha }}
           to-ref: ${{ github.event.pull_request.head.sha }}
+          python-version: "3.15.3"
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
   markdownlint:
@@ -140,6 +143,7 @@ jobs:
         with:
           from-ref: ${{ github.event.pull_request.base.sha }}
           to-ref: ${{ github.event.pull_request.head.sha }}
+          python-version: "3.15.3"
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
   mypy:
@@ -163,6 +167,7 @@ jobs:
         with:
           from-ref: ${{ github.event.pull_request.base.sha }}
           to-ref: ${{ github.event.pull_request.head.sha }}
+          python-version: "3.15.3"
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
   ruff:
@@ -186,6 +191,7 @@ jobs:
         with:
           from-ref: ${{ github.event.pull_request.base.sha }}
           to-ref: ${{ github.event.pull_request.head.sha }}
+          python-version: "3.15.3"
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
   shellcheck:
@@ -209,6 +215,7 @@ jobs:
         with:
           from-ref: ${{ github.event.pull_request.base.sha }}
           to-ref: ${{ github.event.pull_request.head.sha }}
+          python-version: "3.15.3"
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
   yamllint:
@@ -232,6 +239,7 @@ jobs:
         with:
           from-ref: ${{ github.event.pull_request.base.sha }}
           to-ref: ${{ github.event.pull_request.head.sha }}
+          python-version: "3.15.3"
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
   # Every commit in the pull request must follow Conventional Commits with a
@@ -254,6 +262,7 @@ jobs:
         with:
           from-ref: ${{ github.event.pull_request.base.sha }}
           to-ref: ${{ github.event.pull_request.head.sha }}
+          python-version: "3.15.3"
 
   # The plain-bash tests of lib/, of each action's scripts, of the self-test tooling and of
   # scripts/: stubbed pre-commit and reviewdog, real git in temporary repositories, no network.
@@ -271,7 +280,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.x"
+          python-version: "3.15.3"
 
       - name: Install pre-commit
         run: python -m pip install --disable-pip-version-check --no-cache-dir pre-commit==4.6.2
@@ -399,6 +408,7 @@ jobs:
         with:
           from-ref: ${{ steps.caller.outputs.from-ref }}
           to-ref: ${{ steps.caller.outputs.to-ref }}
+          python-version: "3.15.3"
           working-directory: caller
           reporter: local
           reports-dir: ${{ runner.temp }}/reports
@@ -426,6 +436,7 @@ jobs:
         with:
           from-ref: ${{ steps.caller.outputs.from-ref }}
           to-ref: ${{ steps.caller.outputs.to-ref }}
+          python-version: "3.15.3"
           working-directory: caller
 
       - name: Run markdownlint-cli2
@@ -436,6 +447,7 @@ jobs:
         with:
           from-ref: ${{ steps.caller.outputs.from-ref }}
           to-ref: ${{ steps.caller.outputs.to-ref }}
+          python-version: "3.15.3"
           working-directory: caller
           reporter: local
           reports-dir: ${{ runner.temp }}/reports
@@ -448,6 +460,7 @@ jobs:
         with:
           from-ref: ${{ steps.caller.outputs.from-ref }}
           to-ref: ${{ steps.caller.outputs.to-ref }}
+          python-version: "3.15.3"
           working-directory: caller
           reporter: local
           reports-dir: ${{ runner.temp }}/reports
@@ -460,6 +473,7 @@ jobs:
         with:
           from-ref: ${{ steps.caller.outputs.from-ref }}
           to-ref: ${{ steps.caller.outputs.to-ref }}
+          python-version: "3.15.3"
           working-directory: caller
           reporter: local
           reports-dir: ${{ runner.temp }}/reports
@@ -472,6 +486,7 @@ jobs:
         with:
           from-ref: ${{ steps.caller.outputs.from-ref }}
           to-ref: ${{ steps.caller.outputs.to-ref }}
+          python-version: "3.15.3"
           working-directory: caller
           reporter: local
           reports-dir: ${{ runner.temp }}/reports
@@ -484,6 +499,7 @@ jobs:
         with:
           from-ref: ${{ steps.caller.outputs.from-ref }}
           to-ref: ${{ steps.caller.outputs.to-ref }}
+          python-version: "3.15.3"
           working-directory: caller
           reporter: local
           reports-dir: ${{ runner.temp }}/reports
@@ -496,6 +512,7 @@ jobs:
         with:
           from-ref: ${{ steps.caller.outputs.from-ref }}
           to-ref: ${{ steps.caller.outputs.to-ref }}
+          python-version: "3.15.3"
           working-directory: caller
           reporter: local
           reports-dir: ${{ runner.temp }}/reports
@@ -508,6 +525,7 @@ jobs:
         with:
           from-ref: ${{ steps.caller.outputs.from-ref }}
           to-ref: ${{ steps.caller.outputs.to-ref }}
+          python-version: "3.15.3"
           working-directory: caller
           reporter: local
           reports-dir: ${{ runner.temp }}/reports
@@ -520,6 +538,7 @@ jobs:
         with:
           from-ref: ${{ steps.caller.outputs.from-ref }}
           to-ref: ${{ steps.caller.outputs.to-ref }}
+          python-version: "3.15.3"
           working-directory: caller
           reporter: local
           reports-dir: ${{ runner.temp }}/reports
@@ -532,6 +551,7 @@ jobs:
         with:
           from-ref: ${{ steps.caller.outputs.from-ref }}
           to-ref: ${{ steps.caller.outputs.to-ref }}
+          python-version: "3.15.3"
           working-directory: caller
           reporter: local
           reports-dir: ${{ runner.temp }}/reports
@@ -547,6 +567,7 @@ jobs:
         with:
           from-ref: ${{ steps.caller.outputs.from-ref }}
           to-ref: ${{ steps.caller.outputs.to-ref }}
+          python-version: "3.15.3"
           working-directory: caller
           reporter: local
           reports-dir: ${{ runner.temp }}/reports
@@ -559,6 +580,7 @@ jobs:
         with:
           from-ref: ${{ steps.caller.outputs.from-ref }}
           to-ref: ${{ steps.caller.outputs.to-ref }}
+          python-version: "3.15.3"
           working-directory: caller
           reporter: local
           reports-dir: ${{ runner.temp }}/reports
