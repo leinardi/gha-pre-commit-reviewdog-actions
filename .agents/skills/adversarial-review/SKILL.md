@@ -95,8 +95,8 @@ must declare, inputs, outputs): behaviour and README must agree.
 
 ### Repository checks
 
-- A change to `scripts/check-license-headers.sh` must still fail, and name the file, when a
-  header is removed from one governed file.
+- After a change to `.license-headers.conf`, the `check-license-headers` hook must still fail, and
+  name the file, when a header is removed from one governed file.
 - A change to `.github/workflows/ci.yaml` keeps `ci-result` needing every job.
 - A new or changed `lib/`, converter or action-script behaviour has a test case that fails when
   the change is broken on purpose; a converter case uses output recorded from the real tool.
