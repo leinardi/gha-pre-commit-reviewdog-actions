@@ -43,7 +43,7 @@ Makefile.
 | `tests/self-test/` | the CI self-tests: each script generates a caller repository the action runs on |
 | `scripts/run-tests.sh` | `make test`: runs every `*/*.test.sh` |
 | `.github/workflows/ci.yaml` | `pre-commit-all`, the self-lint jobs (the actions on this repository's own code), `script-tests`, `validate-actions`, `self-test`, and `ci-result`, the one required check |
-| `scripts/check-license-headers.sh` | the license-header check (below) |
+| `.license-headers.conf` | which files carry which license header, read by the `check-license-headers` hook (below) |
 | `.agents/skills/` | project skills; `.claude/skills` is a symlink to it |
 
 ### Generated or vendored: never hand-edit
@@ -64,16 +64,17 @@ Run before considering an edit done. `make check` applies to every row.
 | `<action>/*.sh` | `make test`; break the change on purpose and see a case fail |
 | `.github/workflows/**` | `pre-commit run actionlint --all-files`; a new job is added to `ci-result`'s `needs` |
 | `.pre-commit-config.yaml`, `Makefile`, `.mk/**` | `make check`, `make help` |
-| `scripts/check-license-headers.sh` | `scripts/check-license-headers.sh`, then once with a header removed from a governed file: it must fail and name it |
+| `.license-headers.conf` | `pre-commit run check-license-headers --all-files --verbose`, then once with a header removed from a governed file: it must fail and name it |
 | `**/*.md`, `.agents/skills/**` | `make check` (markdownlint: prose wraps at 100 columns; tables, code and headings may run longer) |
 
 ## License headers
 
 Every shell, Python and jq source, the Makefile and the repo-local `.mk` fragments start with the
 MIT header (see any `lib/*.jq`), with the year of the file's first commit.
-`scripts/check-license-headers.sh`, run by the `check-license-headers` pre-commit hook on every
-commit and by CI's `pre-commit-all`, fails on a tracked file that lacks it. YAML, JSON and
-Markdown are never governed; the make-common files above are exempt.
+`leinardi/make-common`'s `check-license-headers` pre-commit hook, configured in
+`.license-headers.conf`, runs on every commit and in CI's `pre-commit-all`, and fails on a tracked
+file that lacks it. YAML, JSON and Markdown are never governed; the make-common files above are
+exempt.
 
 ## Invariants
 
