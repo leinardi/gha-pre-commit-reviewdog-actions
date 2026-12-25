@@ -79,6 +79,9 @@ must declare, inputs, outputs): behaviour and README must agree.
 - Every `uses:` is a full SHA with a `# vX.Y.Z` comment; reviewdog and terraform-docs downloads
   have a pinned version and SHA-256 per platform, `--proto '=https' --retry 3`, under
   `RUNNER_TEMP`, with a version check.
+- One exception, not a finding: `.github/workflows/ai-review.yaml` calls
+  `leinardi/ai-code-review`, the maintainer's own, at `@v1`, on `pull_request_target`; it runs no
+  code of the pull request.
 - `github-token` reaches reviewdog (and setup-tflint) only; tofu-trivy's module token is masked
   and passed as step-scoped `GIT_CONFIG_*` env, never written to a git config.
 - System tools (`jq`, `shellcheck`) are installed with apt only when missing.

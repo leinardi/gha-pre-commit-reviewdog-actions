@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/leinardi/ai-code-review/v1/schema/settings.schema.json
+#
+# How https://github.com/leinardi/ai-code-review reviews the pull requests here. Only the version on
+# main counts. AGENTS.md ("Pull request reviews") says how to work with it.
+
+# gh-leinardi-iac requires the check this reports, so switching it off here blocks every merge.
+approve: true
+
+guidance:
+  - .agents/skills/adversarial-review/SKILL.md
+  - AGENTS.md
+
+instructions:
+  - text: |
+      CI runs the gates, so do not report missing evidence that they were run.
+  - text: |
+      These files are copies from make-common, where a change to them is made and reviewed. Report
+      only an edit that does not come from there, or what would break this repository.
+    paths:
+      - .mk/.mk-common-version
+      - .mk/help.mk
+      - .mk/password.mk
+      - .mk/pre-commit.mk
+      - scripts/bootstrap-mk-common.sh
+  - text: |
+      These generators write caller repositories for the CI self-tests, with mistakes on purpose in
+      the heredocs and printf calls of the "bad" change, and in nested checkouts the action must
+      leave out. Do not report those mistakes. Report a "bad" change that would no longer make the
+      hook fail, or a "clean" one that would.
+    paths:
+      - tests/self-test/**
+
+skip:
+  titles: [WIP]
+
+related:
+  - repo: leinardi/gh-reusable-workflows
+    why: >-
+      Its release, Dependabot release and pre-commit warm-up workflows are called here, pinned by
+      SHA. The warm-up saves the cache that every pre-commit action restores. Look there when a pin
+      moves, or when the cache key, python-version, pre-commit-version or cache-key-prefix changes.
+    clone: on-demand
+  - repo: leinardi/make-common
+    why: >-
+      The make fragments, the bootstrap script and the license header hook come from it. Look there
+      when a copy, the hook's rev or .license-headers.conf changes.
+    clone: on-demand
+  - repos: [leinardi/cautes, leinardi/gotilert]
+    why: >-
+      Two typical callers of the actions, in .github/workflows/ci.yaml with their
+      .pre-commit-config.yaml. Look there when an action's input, output, default, hook id, alias or
+      stage changes.
+    clone: on-demand

@@ -42,7 +42,8 @@ Makefile.
 | `<action>/README.md` | its contract: the hooks the caller declares, inputs, outputs, permissions, usage |
 | `tests/self-test/` | the CI self-tests: each script generates a caller repository the action runs on |
 | `scripts/run-tests.sh` | `make test`: runs every `*/*.test.sh` |
-| `.github/workflows/ci.yaml` | `pre-commit-all`, the self-lint jobs (the actions on this repository's own code), `script-tests`, `validate-actions`, `self-test`, and `ci-result`, the one required check |
+| `.github/workflows/ci.yaml` | `pre-commit-all`, the self-lint jobs (the actions on this repository's own code), `script-tests`, `validate-actions`, `self-test`, and `ci-result`, the one required check of CI |
+| `.github/workflows/ai-review.yaml` | reviews every pull request with ai-code-review ([Pull request reviews](#pull-request-reviews)); the settings are in `.ai-code-review.yaml` |
 | `.license-headers.conf` | which files carry which license header, read by the `check-license-headers` hook (below) |
 | `.agents/skills/` | project skills; `.claude/skills` is a symlink to it |
 
@@ -102,7 +103,8 @@ exempt.
   its validated `hooks` input).
 - **Everything is pinned:** every `uses:` to a full commit SHA with a `# vX.Y.Z` comment; the
   reviewdog and terraform-docs downloads to a version and a SHA-256 per platform (bumped by hand,
-  Dependabot does not track them), `--proto '=https' --retry 3`, under `RUNNER_TEMP`.
+  Dependabot does not track them), `--proto '=https' --retry 3`, under `RUNNER_TEMP`. One
+  exception: `ai-review.yaml` calls `leinardi/ai-code-review`, the maintainer's own, at `@v1`.
 - **No token reaches a hook.** `github-token` is passed only to reviewdog (and to setup-tflint
   in tofu-tflint); `run-passes.sh` runs the hooks without it. tofu-trivy's module token goes to git
   only as step-scoped `GIT_CONFIG_*` env, masked, never into a git config file.
@@ -120,6 +122,29 @@ exempt.
   with `actions/cache/restore`, falling back to the newest entry for the same OS and Python. That
   is the key `gh-reusable-workflows`' `pre-commit-warmup.yaml` saves on the default branch, its
   only writer. Change both or neither, and keep the defaults equal to the warm-up's.
+
+## Pull request reviews
+
+[ai-code-review](https://github.com/leinardi/ai-code-review) reviews every pull request with Claude
+(`.github/workflows/ai-review.yaml`, settings in `.ai-code-review.yaml`; the versions on `main`
+count). The App `leinardi-ai-review-public` posts the results. It replaces CodeRabbit: do not comment
+`@coderabbitai` any more.
+
+- **It starts by itself** when a pull request is opened, marked ready or pushed to. Comment `/review`,
+  with nothing else in the comment, to get a review again or after a failed one. Every review uses the
+  maintainer's Claude plan, so push finished work, not every small step.
+- **One comment is the summary**, edited after each round: the result, the open findings and a prompt
+  with all of them. New findings on the diff also get inline comments. Older reviews are hidden.
+- **Check each finding against the code.** Fix it, or answer in its conversation why it does not hold:
+  the next round reads the answer. Conversations about fixed findings are resolved automatically.
+- **The required check `ai-code-review (main)`** is green when nothing blocks the merge, yellow while
+  there is no result, and red for blocking findings or a failed review; its text gives the reason.
+- **Approvals:** the App approves the maintainer's pull requests when nothing blocks them. It never
+  approves those of bots, such as Dependabot, or from forks: they get the comment, the check and,
+  where something blocks, a request for changes, and the maintainer decides. A fork's pull request
+  needs a `/review` from the maintainer for each commit.
+- A push makes the approval outdated, and a pull request has to be up to date with `main`: update it
+  once, right before the merge.
 
 ## Commit messages
 

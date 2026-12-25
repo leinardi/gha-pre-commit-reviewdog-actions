@@ -2,8 +2,8 @@ name: CI
 
 # pre-commit-all, script-tests, validate-actions and the self-test matrix run on every pull request
 # and every push to main. The self-lint jobs run this repository's own actions on a pull request's
-# diff range and post a review, so they only run on pull requests; ci-result is the one check the
-# ruleset requires.
+# diff range and post a review, so they only run on pull requests; ci-result is the one check of CI
+# the ruleset requires.
 on:
   pull_request:
   push:
@@ -633,7 +633,7 @@ jobs:
           EXPECTED: ${{ steps.caller.outputs.expected-finding }}
         run: bash self/tests/self-test/check-finding.sh caller
 
-  # The single required check: it needs every job above, so a ruleset names one check that cannot
+  # The single required check of CI: it needs every job above, so a ruleset names one check that cannot
   # go stale when a job is added or renamed. The self-lint jobs and conventional-commits only run
   # on pull requests, so on a push or a dispatch they may be skipped; everything else must succeed.
   ci-result:
