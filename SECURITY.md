@@ -28,6 +28,8 @@ a vulnerability. Vulnerabilities in the linters themselves are reported upstream
 - Inputs reach shell and JavaScript through `env:` only, never through expression interpolation
   inside a script.
 - Every third-party action is pinned to a full commit SHA, and the reviewdog binary to an explicit
-  version.
+  version. The repository's own review workflow (`ai-review.yaml`, run on `pull_request_target`) is
+  the one exception: it calls the maintainer's `ai-code-review` at `@v1`, and no action here runs
+  it.
 - The actions need `contents: read` and, for the reviewdog reporters, `pull-requests: write`;
   nothing else.
