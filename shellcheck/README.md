@@ -23,7 +23,7 @@ aliases, with your arguments, so CI and the local hooks agree):
 ```yaml
 repos:
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.11.0.1
+    rev: v0.12.0.1
     hooks:
       - id: shellcheck
         args: ["-x"]
