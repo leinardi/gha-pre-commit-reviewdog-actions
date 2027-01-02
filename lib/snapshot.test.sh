@@ -431,7 +431,7 @@ run_case "create (in new directories too, a symlink, an unstaged deletion undone
 run_case "delete (files, a symlink, a directory tree, a newline name)" restored hook_delete
 run_case "chmod (mode-only changes, and permission bits beyond the exec bit)" restored hook_chmod
 run_case "file -> directory" restored hook_file_to_dir
-if grep -q $'^:100644 000000 [0-9a-f]* 0\\{40\\} D$' <(tr '\0' '\n' <"${SNAPWORK}/plan") && tr '\0' '\n' <"${SNAPWORK}/plan" | grep -qx 'filedir/b'; then
+if grep -q $'^:100644 000000 [0-9a-f]* 0\\{40\\} D$' <(tr '\0' '\n' <"${SNAPWORK}/plan") && grep -qx 'filedir/b' < <(tr '\0' '\n' <"${SNAPWORK}/plan"); then
 	ok "file -> directory: the plan is D filedir, A filedir/b"
 else
 	not_ok "file -> directory: the plan is D filedir, A filedir/b" "$(tr '\0' '\n' <"${SNAPWORK}/plan")"
@@ -457,7 +457,7 @@ else
 fi
 run_case "everything at once" restored hook_everything
 run_case "a non-ASCII file name" restored hook_unicode
-if snap_git_case diff --name-only "${T0}" "${T1}" | grep -qxF 'caffè ü.txt'; then
+if grep -qxF 'caffè ü.txt' < <(snap_git_case diff --name-only "${T0}" "${T1}"); then
 	ok "paths are printed raw (core.quotePath=false), not octal-quoted"
 else
 	not_ok "paths are printed raw (core.quotePath=false), not octal-quoted" "$(snap_git_case diff --name-only "${T0}" "${T1}")"
