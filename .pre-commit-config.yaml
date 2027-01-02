@@ -99,7 +99,7 @@ repos:
   # Every shell, Python and jq source, the Makefile and the repo-local .mk fragments carry the MIT
   # header: .license-headers.conf names the files and the text.
   - repo: https://github.com/leinardi/make-common
-    rev: v1.22.2
+    rev: v1.22.4
     hooks:
       - id: check-license-headers
   - repo: https://github.com/adrienverge/yamllint
